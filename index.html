@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="icon" type="image.avif" href="public.webp">
+        <title>My First Website</title>
+        <link rel="stylesheet" href="indexstyle.css">
+    </head>
+    <body>
+        <header style="background-color: skyblue;">
+            <h1>WELCOME TO MY CODE</h1>
+            <a href="">Home</a>
+            <a href="">About us</a>
+            <a href="">Product</a>
+            <a href="">Contact us</a>
+            <hr>
+        </header>
+        <h1>h1 heading</h1>
+        <h2>h2 heading</h2>
+        <h3>h3 heading</h3>
+        <h4>h4 heading</h4>
+        <hr>
+        <br>
+        <p>
+            Lorem, ipsum dolor sit
+             amet consectetur adipisicing 
+             elit. Omnis voluptates dolor
+              molestiae atque velit architecto
+               incidunt vitae animi veritati
+             s rem aliquid, ipsa qui recusandae
+              expedita maxime pariatur
+               officiis dolores nulla.
+        </p>
+        <pre>
+            Lorem, ipsum dolor sit
+             amet consectetur adipisicing 
+             elit. Omnis voluptates dolor
+              molestiae atque velit architecto
+               incidunt vitae animi veritati
+             s rem aliquid, ipsa qui recusandae
+              expedita maxime pariatur
+               officiis dolores nulla.
+        </pre>
+
+
+        <a href="https://mail.google.com/chat/u/0/#chat/home"
+        target="_blank"
+        title="goes to chat">click me
+    </a>
+    
+    <a href="https://www.thehoth.com/toplevel">
+        <img src="public.avif"
+        height="200">
+    </a>
+
+    <!--span and div-->
+    <h1><span style="background-color: tomato;">This is a span title</span></h1>
+    <h1><div style="background-color: cyan;">This is a div title</div></h1>
+
+    <!--Lists (a)unordered
+              (b)ordered
+              (c)description-->
+    <h4>Groceries</h4>          
+    <ul>
+        <li>milk</li>
+        <li>eggs</li>
+        <li>bread</li>
+        <li>tea</li>
+        <ul>
+            <li>coffee</li>
+            <li>coffee beans</li>
+            <li>creamer</li>
+        </ul>
+    </ul>
+    <h4>to do list</h4>
+    <ol>
+        <li>eat breakfast</li>
+        <li>go to class</li>
+        <li>walk dog</li>
+        <li>work</li>
+    </ol>
+    <h4>descripiton</h4>
+    <dl style="background-color: aquamarine; border:2px solid;">
+        <dt>dragon</dt>
+        <dd>a mythical creature or monster </dd>
+        <dt>vampire</dt>
+        <dd>a mythical creture that subsits by feeding</dd>
+    </dl>
+           
+    <!--table-->
+    <table border="1" style="background-color: black;">
+        <tr align="center" style="background-color: lightblue;">
+            <th width="100">Sunday</th>
+            <th width="100">Monday</th>
+            <th width="100">Tuesday</th>
+            <th width="100">Wednesday</th>
+            <th width="100">Thursday</th>
+            <th width="100">Friday</th>
+            <th width="100">Saturday</th>
+        </tr>
+        <tr align="center" style="background-color: aliceblue;">
+            <td>closed</td>
+            <td>9-5</td>
+            <td>9-5</td>
+            <td>9-5</td>
+            <td>9-5</td>
+            <td>9-5</td>
+            <td>10-2</td>
+        </tr>
+    </table>
+
+    <!--button-->
+    <a href="https://mail.google.com/chat/u/0/#chat/home" target="_blank">
+    <button style="font-size: 25px; background-color: grey; color: lightblue; border-radius: 25px;">click me</button>
+    </a>
+
+    <!--logins-->
+    <form action="index.php" method="post" enctype="multipart/form-data">
+        <label for="username">username:</label>
+        <input type="text" placeholder="Spongebob" id="username"  minlength="6" maxlength="15" required><br>
+
+        <label for="password">password:</label>
+        <input type="password" id="password" minlength="8"><br>
+
+        <label for="email">email:</label>
+        <input type="email" id="email" placeholder="****@gmail.com"><br>
+
+        <label for="phone">phone:</label>
+        <input type="tel" id="phone" placeholder="0700-000-000" pattern="{0-9}{4}-{0-9}{3}-{0-9}{3}"><br>
+
+        <label for="birthday">birthday</label>
+        <input type="date" name="" id="birthday"><br>
+
+        <label for="quantity">quantity</label>
+        <input type="number" id="quantity" min="0" max="99" value="1"><br>
+
+        <label for="title">title:</label>
+        <label for="Mr">Mr</label>
+        <input type="radio" id="Mr" value="Mr" name="title">
+        <label for="Mrs">Mrs</label>
+        <input type="radio" id="Mrs" value="Mrs" name="title">
+        <label for="PhD">PhD</label>
+        <input type="radio" id="PhD" value="PhD" name="title"><br>
+
+        <label for="payment">payment</label>
+        <select  id="payment">
+            <option value="visa">visa</option>
+            <option value="mastercard">mastercard</option>
+            <option value="giftcard">giftcard</option>
+        </select><br>
+
+        <label for="subscribe">subscribe</label>
+        <input type="checkbox" id="subscribe"><br>
+
+        <label for="comment">comment</label>
+        <textarea name="" id="comment" rows="3" cols="25" ></textarea><br>
+
+        <label for="file">file</label>
+        <input type="file" id="file" accept="image/png, image/jpeg"><br>
+
+        <input type="submit">
+        <input type="reset">
+    </form>
+    <footer style="background-color: skyblue;">
+        <hr>
+        author: Dedan <br>
+        &copy; copyright reserved <br>
+        <small><a href="waruidedan12@gmail.com">warui@gmail.com</a></small>
+    </footer>
+ </body>
+</html>

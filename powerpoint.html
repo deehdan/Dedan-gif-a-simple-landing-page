@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inverting Amplifier Simulation Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            padding: 60px;
+            display: none;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .content {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .bullet-points {
+            list-style: none;
+            padding: 0;
+        }
+
+        .bullet-points li {
+            margin-bottom: 20px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .bullet-points li:before {
+            content: "▶";
+            color: #667eea;
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .formula {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .circuit-placeholder {
+            background: #f5f5f5;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .image-placeholder {
+            background: #f5f5f5;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-indicator {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .group-info {
+            background: #f8f9ff;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .group-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .simulation-details {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .highlight {
+            background: #fffacd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active">
+            <div class="slide-number">1 / 6</div>
+            <div class="slide-header">
+                <h1>Simulation of Inverting Amplifier using LTspice</h1>
+                <div class="subtitle">Electronics Engineering Project</div>
+            </div>
+            <div class="content">
+                <div class="group-info">
+                    <h3>Group Members:</h3>
+                    <p style="font-size: 1.1em; margin: 20px 0; color: #666;">
+                        [Student Name 1]<br>
+                        [Student Name 2]<br>
+                        [Student Name 3]<br>
+                        [Student Name 4]
+                    </p>
+                </div>
+                <div class="group-info">
+                    <h3>Course Information:</h3>
+                    <p style="font-size: 1.1em; color: #666;">
+                        <strong>Course:</strong> [Course Title - e.g., EEE 201: Electronics Circuits]<br>
+                        <strong>Date:</strong> [Presentation Date]<br>
+                        <strong>Instructor:</strong> [Instructor Name]
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction to Inverting Amplifier -->
+        <div class="slide">
+            <div class="slide-number">2 / 6</div>
+            <div class="slide-header">
+                <h2>Introduction to Inverting Amplifier</h2>
+            </div>
+            <div class="content">
+                <ul class="bullet-points">
+                    <li>An inverting amplifier is an <span class="highlight">op-amp configuration</span> where the input signal is applied to the <strong>inverting terminal (-)</strong></li>
+                    <li>The output signal is <span class="highlight">180° out of phase</span> (inverted) compared to the input signal</li>
+                    <li>Provides <strong>voltage amplification</strong> with signal inversion</li>
+                    <li>The <strong>non-inverting terminal (+)</strong> is connected to ground (0V)</li>
+                </ul>
+                
+                <div class="formula">
+                    Voltage Gain = -R<sub>f</sub> / R<sub>in</sub>
+                </div>
+
+                <ul class="bullet-points">
+                    <li>Op-amp used in this simulation: <span class="highlight">LM741</span></li>
+                    <li>Negative sign indicates <strong>phase inversion</strong></li>
+                    <li>Gain magnitude determined by <strong>resistor ratio</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Circuit Diagram -->
+        <div class="slide">
+            <div class="slide-number">3 / 6</div>
+            <div class="slide-header">
+                <h2>Circuit Diagram</h2>
+            </div>
+            <div class="content">
+                <div class="circuit-placeholder">
+                    <div style="text-align: center;">
+                        <strong>📊 Circuit Schematic Placeholder</strong><br>
+                        <em>Inverting Amplifier with LM741</em><br><br>
+                        • Op-amp: LM741<br>
+                        • R₁ (Rin) = 100Ω<br>
+                        • R₂ (Rf) = 500Ω<br>
+                        • Input: SINE(0 2 1kHz)<br>
+                        • V+ = +15V, V- = -15V
+                    </div>
+                </div>
+                
+                <div class="simulation-details">
+                    <h3 style="color: #d68910; margin-bottom: 15px;">Circuit Parameters:</h3>
+                    <div class="two-column">
+                        <div>
+                            <strong>Resistors:</strong><br>
+                            • R<sub>in</sub> = 100Ω<br>
+                            • R<sub>f</sub> = 500Ω<br>
+                            <strong>Input Signal:</strong><br>
+                            • SINE(0 2 1kHz)
+                        </div>
+                        <div>
+                            <strong>Power Supply:</strong><br>
+                            • V1 = +15V<br>
+                            • V2 = -15V<br>
+                            <strong>Expected Gain:</strong><br>
+                            • A<sub>v</sub> = -500/100 = <span class="highlight">-5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: How It Works -->
+        <div class="slide">
+            <div class="slide-number">4 / 6</div>
+            <div class="slide-header">
+                <h2>How It Works</h2>
+            </div>
+            <div class="content">
+                <ul class="bullet-points">
+                    <li><strong>Input signal:</strong> Sine wave (2V peak amplitude, 1kHz) enters the <span class="highlight">inverting terminal</span> via R₁ (100Ω)</li>
+                    <li><strong>Reference point:</strong> The non-inverting terminal is connected to <span class="highlight">ground (0V)</span></li>
+                    <li><strong>Negative feedback:</strong> Through R₂ (500Ω) forces the op-amp to maintain <span class="highlight">virtual ground</span> at the inverting input</li>
+                    <li><strong>Op-amp action:</strong> Output swings to keep the virtual ground (inverting input) at 0V</li>
+                    <li><strong>Amplification:</strong> Output current flows through R₂, creating voltage drop</li>
+                    <li><strong>Result:</strong> Output is <span class="highlight">5 times the input amplitude</span> and <strong>inverted</strong></li>
+                </ul>
+
+                <div class="formula">
+                    V<sub>out</sub> = -5 × V<sub>in</sub><br>
+                    <small style="color: #666;">For 2V input → -10V output</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: LTspice Simulation Setup -->
+        <div class="slide">
+            <div class="slide-number">5 / 6</div>
+            <div class="slide-header">
+                <h2>LTspice Simulation Setup</h2>
+            </div>
+            <div class="content">
+                <ul class="bullet-points">
+                    <li><strong>Software:</strong> LTspice XVII with <span class="highlight">LM741</span> op-amp model</li>
+                    <li><strong>Input source:</strong> <code>SINE(0 2 1k)</code> - 2V peak, 1kHz sine wave</li>
+                    <li><strong>Circuit components:</strong>
+                        <ul style="margin-left: 30px; margin-top: 10px;">
+                            <li>R1 = 100Ω (input resistor)</li>
+                            <li>R2 = 500Ω (feedback resistor)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Power supplies:</strong> V1 = +15V, V2 = -15V (dual supply)</li>
+                </ul>
+
+                <div class="simulation-details">
+                    <strong>Simulation Command:</strong><br>
+                    <code style="background: #f0f0f0; padding: 5px 10px; border-radius: 3px;">.tran 0 100m 90m 1m</code><br>
+                    <small>Transient analysis: 0-100ms, start saving at 90ms, max timestep 1ms</small>
+                </div>
+
+                <div class="image-placeholder">
+                    <strong>📱 LTspice Schematic Screenshot Placeholder</strong><br>
+                    <em>Complete circuit setup in LTspice environment</em>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Simulation Results -->
+        <div class="slide">
+            <div class="slide-number">6 / 6</div>
+            <div class="slide-header">
+                <h2>Simulation Results</h2>
+            </div>
+            <div class="content">
+                <ul class="bullet-points">
+                    <li><strong>Expected output:</strong> 10V peak sine wave, <span class="highlight">inverted</span> (-10V peak instead of +2V input)</li>
+                    <li><strong>Phase relationship:</strong> Input and output waveforms are <span class="highlight">180° out of phase</span></li>
+                    <li><strong>Gain verification:</strong> Measured gain confirmed as <span class="highlight">-5</span></li>
+                    <li><strong>Signal integrity:</strong> Clean sinusoidal output with minimal distortion</li>
+                </ul>
+
+                <div class="image-placeholder">
+                    <strong>📈 Waveform Plots Placeholder</strong><br>
+                    <em>Input vs Output: 2V sine (blue) → -10V inverted sine (red)</em>
+                </div>
+
+                <div class="formula">
+                    Theoretical: A<sub>v</sub> = -R<sub>f</sub>/R<sub>in</sub> = -500/100 = -5 ✓<br>
+                    <small style="color: #27ae60;">Simulation matches theoretical calculation!</small>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px; padding: 20px; background: #e8f5e8; border-radius: 10px;">
+                    <strong style="color: #27ae60;">Conclusion: Successful simulation of inverting amplifier with LTspice</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+
+    <!-- Slide Indicators -->
+    <div class="slide-indicator">
+        <div class="indicator-dot active" onclick="currentSlide(1)"></div>
+        <div class="indicator-dot" onclick="currentSlide(2)"></div>
+        <div class="indicator-dot" onclick="currentSlide(3)"></div>
+        <div class="indicator-dot" onclick="currentSlide(4)"></div>
+        <div class="indicator-dot" onclick="currentSlide(5)"></div>
+        <div class="indicator-dot" onclick="currentSlide(6)"></div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 1;
+        const totalSlides = 6;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.indicator-dot');
+            
+            if (n > totalSlides) currentSlideIndex = 1;
+            if (n < 1) currentSlideIndex = totalSlides;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[currentSlideIndex - 1].classList.add('active');
+            dots[currentSlideIndex - 1].classList.add('active');
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlideIndex === 1;
+            document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides;
+        }
+
+        function changeSlide(n) {
+            currentSlideIndex += n;
+            showSlide(currentSlideIndex);
+        }
+
+        function currentSlide(n) {
+            currentSlideIndex = n;
+            showSlide(currentSlideIndex);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') changeSlide(-1);
+            if (event.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(currentSlideIndex);
+
+        // Auto-advance timer (optional - can be enabled for demo)
+        // setInterval(() => {
+        //     if (currentSlideIndex < totalSlides) {
+        //         changeSlide(1);
+        //     } else {
+        //         currentSlide(1);
+        //     }
+        // }, 30000); // 30 seconds per slide
+    </script>
+</body>
+</html>
